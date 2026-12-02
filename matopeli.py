@@ -1,6 +1,7 @@
 # 'pip install PySide6' tarvitaan 
 import sys
 import random
+import winsound
 from PySide6.QtWidgets import QApplication, QGraphicsView, QGraphicsScene, QMenu
 from PySide6.QtGui import QPainter, QPen, QBrush, QFont
 from PySide6.QtCore import Qt, QTimer
@@ -69,6 +70,7 @@ class SnakeGame(QGraphicsView):
             new_game_text_width = new_game_text.boundingRect().width()
             new_game_text_x = (self.width() - new_game_text_width) / 2
             new_game_text.setPos(new_game_text_x, GRID_HEIGHT * CELL_SIZE / 2 + 40)
+            winsound.Beep(1000, 500)
 
             self.game_started = False
 
@@ -79,6 +81,7 @@ class SnakeGame(QGraphicsView):
         if new_head == self.food:
             self.score += 1
             self.food = self.spawn_food()
+            winsound.Beep(800, 200)
         else:
             self.snake.pop()
 
